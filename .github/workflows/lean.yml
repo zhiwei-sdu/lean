@@ -1,0 +1,37 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the source tree and finite tables
+        run: |
+          node scripts/check-project.cjs
+          node scripts/check-partitions.cjs
+      - name: Install the pinned Lean toolchain and build
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          build: true
+      - name: Inspect manuscript statements and their axioms
+        run: lake env lean -DwarningAsError=true MainAudit.lean
+      - name: Replay all project proofs and check the transitive axiom set
+        run: lake env lean -DwarningAsError=true --run Replay.lean
+      - name: Check each listed theorem separately
+        shell: pwsh
+        run: |
+          lake env lean -DwarningAsError=true Audit.lean > audit.log
+          if ($LASTEXITCODE) { throw 'Lean rejected Audit.lean' }
+          ./verify.ps1 -AuditLog audit.log

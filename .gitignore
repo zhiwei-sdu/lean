@@ -1,0 +1,9 @@
+/.lake/
+/.build/
+/audit.log
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+.DS_Store
+Thumbs.db
