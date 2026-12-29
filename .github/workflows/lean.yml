@@ -12,6 +12,9 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    defaults:
+      run:
+        working-directory: 'The periodic tiling conjecture in ℝ²'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +26,7 @@ jobs:
       - name: Install the pinned Lean toolchain and build
         uses: leanprover/lean-action@v1
         with:
+          lake-package-directory: 'The periodic tiling conjecture in ℝ²'
           use-mathlib-cache: true
           build: true
       - name: Inspect manuscript statements and their axioms

@@ -30,7 +30,7 @@
 
 ```sh
 git clone https://github.com/zhiwei-sdu/lean.git
-cd lean
+cd "lean/The periodic tiling conjecture in ℝ²"
 lake exe cache get
 lake build
 lake env lean -DwarningAsError=true MainAudit.lean

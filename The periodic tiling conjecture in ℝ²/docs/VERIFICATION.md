@@ -18,7 +18,7 @@ The optional *Larger examples* discussion in Appendix A for arbitrary odd multip
 
 ## Reading the reports
 
-[Principal statements](MAIN-AUDIT.md) reproduces the output of [MainAudit.lean](../MainAudit.lean). The [per-theorem report](AXIOMS.md) is the UTF-8 audit output, sorted by declaration name. [SHA256SUMS](SHA256SUMS) records the source snapshot with paths relative to the repository root.
+[Principal statements](MAIN-AUDIT.md) reproduces the output of [MainAudit.lean](../MainAudit.lean). The [per-theorem report](AXIOMS.md) is the UTF-8 audit output, sorted by declaration name. [SHA256SUMS](SHA256SUMS) lists files relative to the paper directory containing `lakefile.toml`. From that directory, run `sha256sum -c docs/SHA256SUMS` to check them.
 
 Replay starts with no project modules in its base environment. The eight excluded declarations are compiler-generated runtime helpers ending in `_unsafe_rec`. None is a theorem. The count of all theorem declarations includes generated lemmas and differs from the number of named audit entries and from the number of statements in the paper.
 
